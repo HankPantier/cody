@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weave Partners — Product decisions for small hardware teams</title>
+<meta name="description" content="Weave Partners helps small hardware and consumer-product teams stop debating and start building. PD Sprints and one-day Product Design Workshops with Michael Cody.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-78%200%20630%20634%22%3E%3Cg%20fill%3D%22%23688D78%22%3E%3Cpath%20d%3D%22M128%200%20L128%20180%20C128%20225%20150%20238%20190%20246%20C222%20252%20232%20258%20232%20266%20C232%20280%20200%20287%20140%20291%20C80%20295%2050%20300%2050%20310%20C50%20320%2070%20326%2096%20332%20C116%20338%20128%20354%20128%20392%20L128%20634%20L0%20634%20L0%20392%20C0%20354%20-12%20342%20-40%20336%20C-66%20330%20-78%20322%20-78%20313%20C-78%20300%20-40%20294%2014%20290%20C70%20286%20100%20280%20100%20266%20C100%20252%2070%20244%2045%20239%20C14%20233%200%20222%200%20180%20L0%200%20Z%22/%3E%3Cpath%20d%3D%22M288%200%20L288%20180%20C288%20225%20310%20238%20350%20246%20C382%20252%20392%20258%20392%20266%20C392%20280%20360%20287%20300%20291%20C240%20295%20210%20300%20210%20310%20C210%20320%20230%20326%20256%20332%20C276%20338%20288%20354%20288%20392%20L288%20634%20L160%20634%20L160%20392%20C160%20354%20148%20342%20120%20336%20C94%20330%2082%20322%2082%20313%20C82%20300%20120%20294%20174%20290%20C230%20286%20260%20280%20260%20266%20C260%20252%20230%20244%20205%20239%20C174%20233%20160%20222%20160%20180%20L160%200%20Z%22/%3E%3Cpath%20d%3D%22M448%200%20L448%20180%20C448%20225%20470%20238%20510%20246%20C542%20252%20552%20258%20552%20266%20C552%20280%20520%20287%20460%20291%20C400%20295%20370%20300%20370%20310%20C370%20320%20390%20326%20416%20332%20C436%20338%20448%20354%20448%20392%20L448%20634%20L320%20634%20L320%20392%20C320%20354%20308%20342%20280%20336%20C254%20330%20242%20322%20242%20313%20C242%20300%20280%20294%20334%20290%20C390%20286%20420%20280%20420%20266%20C420%20252%20390%20244%20365%20239%20C334%20233%20320%20222%20320%20180%20L320%200%20Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+  :root{
+    --sage:#688D78; --pine:#2F4A3D; --pine-2:#3B5A4B;
+    --linen:#E7E2DA; --paper:#F5F2EC; --white:#FFFFFF; --ink:#141414;
+    --burnt:#C45308; --ember:#E15F09; --apricot:#EFA573; --rust:#963F06;
+    --rule:#D3CCC1; --muted:#4A4A48; --muted-2:#6B6A66;
+    --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --wrap:1240px; --gutter:40px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--rust);text-underline-offset:3px} a:hover{color:var(--ink)}
+  :focus-visible{outline:2px solid var(--burnt);outline-offset:4px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+  h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+  .label{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:16px 26px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.01em;line-height:1.2;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+  .btn svg{transition:transform .2s ease}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-primary{background:var(--burnt);color:var(--white)} .btn-primary:hover{background:var(--rust);color:var(--white)}
+  .btn-ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn-pine{background:var(--pine);color:var(--white)} .btn-pine:hover{background:var(--ink);color:var(--white)}
+  .btn-light{background:var(--white);color:var(--ink)} .btn-light:hover{background:var(--linen);color:var(--ink)}
+
+  /* nav */
+  .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:26px;padding-bottom:26px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+  .brand svg{color:var(--sage)}
+  .brand .wm{font-weight:600;font-size:17px;letter-spacing:.02em}
+  .nav nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 34px;font-size:15px;font-weight:500}
+  .nav nav a:not(.btn){color:var(--ink);text-decoration:none}
+  .nav nav a:not(.btn):hover{color:var(--burnt)}
+  .nav .btn{padding:11px 20px;font-size:14px}
+
+  /* hero */
+  .hero{padding-top:88px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero h1{font-size:clamp(42px,6.2vw,86px);max-width:12.5em;letter-spacing:-.035em;line-height:1.02}
+  .hero h1 em{font-style:normal;color:var(--burnt)}
+  .hero-row{display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-end;justify-content:space-between}
+  .hero-row p{margin:0;flex:1 1 440px;min-width:0;max-width:34em;font-size:20px;line-height:1.6;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+  /* strands */
+  .strands{margin-top:84px;height:300px;position:relative;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%)}
+  .strands svg{display:block;width:100%;height:100%}
+
+  /* problem */
+  .band-linen{background:var(--linen)}
+  .problem{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:48px 96px;align-items:end;padding-top:128px;padding-bottom:128px}
+  .problem .label{grid-column:1/-1;margin-bottom:-24px}
+  .problem p.big{margin:0;font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.42;letter-spacing:-.015em;color:var(--ink)}
+  .problem p.big span{color:var(--rust)}
+  .problem aside{border-left:2px solid var(--sage);padding-left:24px;font-size:16px;color:var(--muted)}
+
+  /* offers */
+  .offers{padding-top:128px;padding-bottom:128px;display:flex;flex-direction:column;gap:56px}
+  .offers-head{display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:flex-end}
+  .offers-head h2{font-size:clamp(34px,4.2vw,56px)}
+  .offers-head p{margin:0;max-width:28em;color:var(--muted)}
+  .spec-scroll{overflow-x:auto;border-radius:20px;background:var(--white);box-shadow:0 0 0 1px var(--rule)}
+  .spec{min-width:760px;width:100%;border-collapse:collapse;text-align:left}
+  .spec th,.spec td{vertical-align:top;padding:22px 32px;border-top:1px solid var(--rule)}
+  .spec thead th{border-top:0;padding:36px 32px 28px}
+  .spec .col-work{background:var(--pine);color:var(--white)}
+  .spec tbody td.col-work{background:#F1F4F2;color:var(--ink)}
+  .spec .name{font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+  .spec .sub{font-size:14px;font-weight:500;color:var(--muted-2);margin-top:4px}
+  .spec thead .col-work .sub{color:#C5D3CA}
+  .spec thead th:first-child{width:20%}
+  .spec tbody th{padding-left:32px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .spec .price{font-weight:600;font-size:32px;letter-spacing:-.02em;line-height:1.2}
+  .spec .founding{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--rust);background:#FBEADB;padding:4px 12px;border-radius:999px}
+  .spec tr.row-cta td{padding-top:28px;padding-bottom:36px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin:16px 0 0;padding:0;list-style:none;counter-reset:step}
+  .steps li{border-top:1.5px solid var(--ink);padding-top:22px;display:flex;flex-direction:column;gap:6px;counter-increment:step}
+  .steps li::before{content:counter(step,decimal-leading-zero);font-size:13px;font-weight:600;color:var(--burnt);letter-spacing:.08em}
+  .steps strong{font-weight:600;font-size:19px;letter-spacing:-.01em}
+  .steps span{color:var(--muted);font-size:16px}
+
+  /* about */
+  .about-band{background:var(--pine);color:var(--white)}
+  .about{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:56px 96px;align-items:start;padding-top:128px;padding-bottom:128px}
+  .photo{aspect-ratio:4/5;border-radius:20px;background:var(--pine-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#C5D3CA}
+  .about-copy{display:flex;flex-direction:column;gap:24px}
+  .about-copy .label{color:#A9BDB1}
+  .about-copy .quote{margin:0;font-weight:500;font-size:clamp(26px,2.8vw,38px);line-height:1.3;letter-spacing:-.02em}
+  .about-copy .quote span{color:var(--apricot)}
+  .about-copy p{margin:0;color:#DCE5DF}
+  .tags{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+  .tags li{border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);padding:8px 16px;font-size:14px;font-weight:500;color:var(--white)}
+
+  /* cta */
+  .cta-band{background:var(--burnt);color:var(--white);position:relative;overflow:hidden}
+  .cta{padding-top:128px;padding-bottom:128px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 64px;align-items:end;position:relative}
+  .cta h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.035em;line-height:1.02}
+  .cta p{margin:16px 0 0;color:#FCE3D2;font-size:17px;max-width:30em}
+  .cta p a{color:var(--white)}
+  .cta-mark{position:absolute;right:-60px;bottom:-90px;width:420px;color:var(--rust);opacity:.55;pointer-events:none}
+
+  footer{background:var(--ink);color:#A3A29E;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}
+  footer .brand{color:var(--white)}
+  footer .brand .wm{font-size:15px}
+
+  @media (max-width:860px){
+    .problem,.about,.cta{grid-template-columns:minmax(0,1fr)}
+    .about .photo{max-width:420px}
+  }
+  @media (max-width:640px){
+    :root{--gutter:20px}
+    body{font-size:16px}
+    .hero{padding-top:48px}
+    .strands{margin-top:56px;height:220px}
+    .problem,.offers,.about,.cta{padding-top:84px;padding-bottom:84px}
+    .nav nav{gap:8px 20px}
+    .cta-mark{width:260px;right:-60px;bottom:-60px}
+  }
+
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="Weave Partners home">
+    <svg viewBox="-78 0 630 634" width="34" height="34.2" fill="currentColor" aria-hidden="true"><path d="M128 0 L128 180 C128 225 150 238 190 246 C222 252 232 258 232 266 C232 280 200 287 140 291 C80 295 50 300 50 310 C50 320 70 326 96 332 C116 338 128 354 128 392 L128 634 L0 634 L0 392 C0 354 -12 342 -40 336 C-66 330 -78 322 -78 313 C-78 300 -40 294 14 290 C70 286 100 280 100 266 C100 252 70 244 45 239 C14 233 0 222 0 180 L0 0 Z"/><path d="M288 0 L288 180 C288 225 310 238 350 246 C382 252 392 258 392 266 C392 280 360 287 300 291 C240 295 210 300 210 310 C210 320 230 326 256 332 C276 338 288 354 288 392 L288 634 L160 634 L160 392 C160 354 148 342 120 336 C94 330 82 322 82 313 C82 300 120 294 174 290 C230 286 260 280 260 266 C260 252 230 244 205 239 C174 233 160 222 160 180 L160 0 Z"/><path d="M448 0 L448 180 C448 225 470 238 510 246 C542 252 552 258 552 266 C552 280 520 287 460 291 C400 295 370 300 370 310 C370 320 390 326 416 332 C436 338 448 354 448 392 L448 634 L320 634 L320 392 C320 354 308 342 280 336 C254 330 242 322 242 313 C242 300 280 294 334 290 C390 286 420 280 420 266 C420 252 390 244 365 239 C334 233 320 222 320 180 L320 0 Z"/></svg>
+    <span class="wm">Weave Partners</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#offers">Offers</a>
+    <a href="#how">How it works</a>
+    <a href="#about">About Michael</a>
+    <a class="btn btn-primary" href="#book">Book a fit call</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="label">Product decisions for small hardware teams</span>
+    <h1>Stuck on a product decision<em>?</em></h1>
+    <div class="hero-row">
+      <p>Get an engineer’s eye and a facilitator’s structure, in one day. Your team leaves with a decision, not another meeting.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#book">Book a 20-minute fit call <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-ghost" href="#offers">See the offers</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strands" aria-hidden="true">
+    <svg id="strands" preserveAspectRatio="none"></svg>
+  </div>
+
+  <section class="band-linen">
+    <div class="wrap problem">
+      <span class="label">Sound familiar?</span>
+      <p class="big">Your team has argued about the same feature for three sprints. The prototype works, but <span>nobody’s sure it’s the one to tool up.</span> Investors, customers and engineers are each pulling the roadmap a different way. And no one in the room has a trained design eye.</p>
+      <aside>Weave Partners helps small hardware and consumer-product teams stop debating and start building.</aside>
+    </div>
+  </section>
+
+  <section id="offers" class="wrap offers">
+    <div class="offers-head">
+      <h2>Two ways in.</h2>
+      <p>Start with a quick outside look. Bring the whole team in when the decision is big enough to need it.</p>
+    </div>
+
+    <div class="spec-scroll" role="region" aria-label="Compare offers" tabindex="0">
+      <table class="spec">
+        <thead>
+          <tr>
+            <th scope="col"><span class="label">Compare</span></th>
+            <th scope="col"><div class="name">PD Sprint</div><div class="sub">Product Design Sprint</div></th>
+            <th scope="col" class="col-work"><div class="name">Product Design Workshop</div><div class="sub">One facilitated day</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Price</th>
+            <td><div class="price">$500</div><span class="founding">Founding rate: $250 for the first five</span></td>
+            <td class="col-work"><div class="price">$3,000</div></td>
+          </tr>
+          <tr>
+            <th scope="row">Format</th>
+            <td>I review your product, prototype, packaging or deck ahead of time, then we spend 60 minutes live on what I see.</td>
+            <td class="col-work">Stakeholder interviews and a market scan, then a one-day workshop, remote or on-site on the Front Range.</td>
+          </tr>
+          <tr>
+            <th scope="row">You leave with</th>
+            <td>A written, prioritized change list: what to fix first, what to leave alone, and why.</td>
+            <td class="col-work">The decision and its rationale, a prioritized roadmap, and owners for next steps.</td>
+          </tr>
+          <tr>
+            <th scope="row">Turnaround</th>
+            <td>Report within 3 business days</td>
+            <td class="col-work">Deliverables within 5 business days</td>
+          </tr>
+          <tr>
+            <th scope="row">Best for</th>
+            <td>A founder who wants a second opinion before spending money.</td>
+            <td class="col-work">A team of 3–10 facing a build, cut, redesign or launch decision.</td>
+          </tr>
+          <tr class="row-cta">
+            <th scope="row"></th>
+            <td><a class="btn btn-primary" href="#book">Book a PD Sprint <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></td>
+            <td class="col-work"><a class="btn btn-pine" href="#book">Talk about a workshop <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol id="how" class="steps" aria-label="How it works">
+      <li><strong>Book a free 20-minute fit call.</strong><span>Tell me what you’re deciding. I’ll tell you honestly whether I can help.</span></li>
+      <li><strong>Pick a Sprint or a Workshop.</strong><span>Pay by card to lock your date.</span></li>
+      <li><strong>Get your answer.</strong><span>And a written plan to act on it.</span></li>
+    </ol>
+  </section>
+
+  <section id="about" class="about-band">
+    <div class="wrap about">
+      <div class="photo">[ Photo of Michael — mid-workshop, at a whiteboard ]</div>
+      <div class="about-copy">
+        <span class="label">Who you’re working with</span>
+        <p class="quote">Bring me a product decision and you get two people at once: <span>one who can see what’s wrong with the design</span>, and one who can get your team to agree on what to do about it.</p>
+        <p>I’m Michael Cody. At Gates I led a full refresh of the product catalog, earned four international patents on bicycle drivetrain systems, and cut part costs 72% with smarter manufacturing choices. Before that I prototyped in Pearl Izumi’s advanced R&amp;D group and worked in medical device engineering at Medtronic.</p>
+        <p>Then I spent seven years at Autodesk helping manufacturers adopt new technology. As a certified LUMA facilitator, I ran the workshops that got engineers, executives and customers aligned.</p>
+        <ul class="tags">
+          <li>M.S. Product Design</li>
+          <li>Mechanical engineer</li>
+          <li>4 international patents</li>
+          <li>LUMA-certified facilitator</li>
+          <li>Autodesk FY21 Technical Specialist of the Year</li>
+          <li>Former pro cyclist</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="cta-band">
+    <svg class="cta-mark" viewBox="-78 0 630 634" width="420" height="422.7" fill="currentColor" aria-hidden="true"><path d="M128 0 L128 180 C128 225 150 238 190 246 C222 252 232 258 232 266 C232 280 200 287 140 291 C80 295 50 300 50 310 C50 320 70 326 96 332 C116 338 128 354 128 392 L128 634 L0 634 L0 392 C0 354 -12 342 -40 336 C-66 330 -78 322 -78 313 C-78 300 -40 294 14 290 C70 286 100 280 100 266 C100 252 70 244 45 239 C14 233 0 222 0 180 L0 0 Z"/><path d="M288 0 L288 180 C288 225 310 238 350 246 C382 252 392 258 392 266 C392 280 360 287 300 291 C240 295 210 300 210 310 C210 320 230 326 256 332 C276 338 288 354 288 392 L288 634 L160 634 L160 392 C160 354 148 342 120 336 C94 330 82 322 82 313 C82 300 120 294 174 290 C230 286 260 280 260 266 C260 252 230 244 205 239 C174 233 160 222 160 180 L160 0 Z"/><path d="M448 0 L448 180 C448 225 470 238 510 246 C542 252 552 258 552 266 C552 280 520 287 460 291 C400 295 370 300 370 310 C370 320 390 326 416 332 C436 338 448 354 448 392 L448 634 L320 634 L320 392 C320 354 308 342 280 336 C254 330 242 322 242 313 C242 300 280 294 334 290 C390 286 420 280 420 266 C420 252 390 244 365 239 C334 233 320 222 320 180 L320 0 Z"/></svg>
+    <div class="wrap cta">
+      <div>
+        <h2>Bring the decision.<br>Leave with a plan.</h2>
+        <p>Or email <a href="mailto:[EMAIL]">[EMAIL]</a> to claim one of five founding PD Sprints at $250.</p>
+      </div>
+      <a class="btn btn-light" href="[BOOKING LINK]">Book a 20-minute fit call <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Weave Partners home">
+      <svg viewBox="-78 0 630 634" width="26" height="26.2" fill="currentColor" aria-hidden="true"><path d="M128 0 L128 180 C128 225 150 238 190 246 C222 252 232 258 232 266 C232 280 200 287 140 291 C80 295 50 300 50 310 C50 320 70 326 96 332 C116 338 128 354 128 392 L128 634 L0 634 L0 392 C0 354 -12 342 -40 336 C-66 330 -78 322 -78 313 C-78 300 -40 294 14 290 C70 286 100 280 100 266 C100 252 70 244 45 239 C14 233 0 222 0 180 L0 0 Z"/><path d="M288 0 L288 180 C288 225 310 238 350 246 C382 252 392 258 392 266 C392 280 360 287 300 291 C240 295 210 300 210 310 C210 320 230 326 256 332 C276 338 288 354 288 392 L288 634 L160 634 L160 392 C160 354 148 342 120 336 C94 330 82 322 82 313 C82 300 120 294 174 290 C230 286 260 280 260 266 C260 252 230 244 205 239 C174 233 160 222 160 180 L160 0 Z"/><path d="M448 0 L448 180 C448 225 470 238 510 246 C542 252 552 258 552 266 C552 280 520 287 460 291 C400 295 370 300 370 310 C370 320 390 326 416 332 C436 338 448 354 448 392 L448 634 L320 634 L320 392 C320 354 308 342 280 336 C254 330 242 322 242 313 C242 300 280 294 334 290 C390 286 420 280 420 266 C420 252 390 244 365 239 C334 233 320 222 320 180 L320 0 Z"/></svg>
+      <span class="wm">Weave Partners</span>
+    </a>
+    <span>© 2026 Weave Partners · Boulder, Colorado</span>
+  </div>
+</footer>
+
+<script>
+/* Warp strands: a row of vertical threads with a pulse that travels across,
+   bending each thread the way the logo's strands bend, and warming it from
+   sage to burnt orange as it passes. Echoes the Weave Partners mark. */
+(function(){
+  var svg = document.getElementById('strands');
+  if(!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var SAGE = [104,141,120], BURNT = [196,83,8];
+  var PITCH = 26, BAND = 15, STEP = 4;
+  var W = 0, H = 0, strands = [];
+
+  // Bend profile from the mark: shift right above centre, left below.
+  function bend(u){ return -u * Math.exp(0.5 - u * u / 2); }
+  function mix(a, b, k){
+    return 'rgb(' + Math.round(a[0] + (b[0]-a[0])*k) + ',' + Math.round(a[1] + (b[1]-a[1])*k) + ',' + Math.round(a[2] + (b[2]-a[2])*k) + ')';
+  }
+
+  function layout(){
+    var r = svg.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width)); H = Math.max(120, Math.round(r.height));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    strands = [];
+    var n = Math.ceil(W / PITCH) + 2;
+    var x0 = (W - (n - 1) * PITCH) / 2;
+    for(var i = 0; i < n; i++){
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke-width', BAND);
+      p.setAttribute('stroke-linecap', 'butt');
+      svg.appendChild(p);
+      strands.push({x: x0 + i * PITCH, el: p});
+    }
+  }
+
+  function draw(xc){
+    var yc = H / 2, s = Math.min(26, H * 0.09), A = PITCH * 0.95, sigma = Math.max(140, W * 0.11);
+    for(var i = 0; i < strands.length; i++){
+      var st = strands[i];
+      var k = Math.exp(-Math.pow((st.x - xc) / sigma, 2));
+      var amp = A * k, d = '';
+      for(var y = -4; y <= H + 4; y += STEP){
+        var u = (y - yc) / s;
+        d += (y < 0 ? 'M' : 'L') + (st.x + amp * bend(u)).toFixed(2) + ' ' + y;
+      }
+      st.el.setAttribute('d', d);
+      st.el.setAttribute('stroke', mix(SAGE, BURNT, Math.pow(k, 1.6) * 0.9));
+      st.el.setAttribute('stroke-opacity', (0.55 + 0.45 * k).toFixed(3));
+    }
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  layout();
+  if(reduce){ draw(W / 2); window.addEventListener('resize', function(){ layout(); draw(W / 2); }); return; }
+
+  var PERIOD = 9000, start = null, visible = true, raf = null;
+  function frame(now){
+    if(start === null) start = now;
+    var t = ((now - start) % PERIOD) / PERIOD;          // 0..1
+    var e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; // ease in-out
+    var span = W + 2 * Math.max(140, W * 0.11) * 2.2;
+    draw(-Math.max(140, W * 0.11) * 2.2 + e * span);
+    raf = visible ? requestAnimationFrame(frame) : null;
+  }
+  window.addEventListener('resize', function(){ layout(); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      visible = en[0].isIntersecting;
+      if(visible && raf === null) raf = requestAnimationFrame(frame);
+    }).observe(svg);
+  }
+  svg.style.opacity = 0; svg.style.transition = 'opacity 1.2s ease';
+  requestAnimationFrame(function(){ svg.style.opacity = 1; });
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
