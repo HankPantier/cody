@@ -96,6 +96,8 @@
   .about-band{background:var(--pine);color:var(--white)}
   .about{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:56px 96px;align-items:start;padding-top:128px;padding-bottom:128px}
   .photo{aspect-ratio:4/5;border-radius:20px;background:var(--pine-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#C5D3CA}
+  .photo--img{padding:0;overflow:hidden}
+  .photo--img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
   .about-copy{display:flex;flex-direction:column;gap:24px}
   .about-copy .label{color:#A9BDB1}
   .about-copy .quote{margin:0;font-weight:500;font-size:clamp(26px,2.8vw,38px);line-height:1.3;letter-spacing:-.02em}
@@ -231,7 +233,7 @@
 
   <section id="about" class="about-band">
     <div class="wrap about">
-      <div class="photo">[ Photo of Michael — mid-workshop, at a whiteboard ]</div>
+      <div class="photo photo--img"><img src="images/michael-workshop.jpg" width="960" height="1200" loading="lazy" alt="Michael Cody at a flip chart, walking a group through sticky-note ideas during a workshop at Autodesk University 2024"></div>
       <div class="about-copy">
         <span class="label">Who you’re working with</span>
         <p class="quote">Bring us a product decision and you get two things at once: <span>a clear read on what’s wrong with the design</span>, and a way to get your team to agree on what to do about it.</p>

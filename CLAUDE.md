@@ -47,7 +47,7 @@ Page sections, in order: nav, hero, the animated strand band (`#strands`), a lin
 
 **Look and feel** — refined and editorial: generous white space, large calm headings, rounded pill buttons, hairline rules. No drop shadows, gradients, emoji, stock-photo look, or extra animation. The strand animation under the hero is the one moving element; leave its script alone unless Michael asks to change that specific thing.
 
-**Voice** — direct, practical, first person, written for founders of small hardware and consumer-product teams. Short sentences. No hype words.
+**Voice** — direct, practical, first person plural ("we", speaking as Weave Partners; Michael's own background in the About section is in the third person), written for founders of small hardware and consumer-product teams. Short sentences. No hype words.
 
 ## Technical rules
 
